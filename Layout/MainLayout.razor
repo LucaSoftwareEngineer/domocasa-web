@@ -1,16 +1,33 @@
-﻿@inherits LayoutComponentBase
+@inherits LayoutComponentBase
+
 <div class="page">
-    <div class="sidebar">
-        <NavMenu />
+    <header class="shellbar">
+        <button class="shellbar-toggle" title="Menu" aria-label="Apri/chiudi menu" @onclick="ToggleMenu">
+            <span class="shellbar-toggle-icon" aria-hidden="true"></span>
+        </button>
+        <a class="shellbar-brand" href="">Domocasa</a>
+        <div class="shellbar-spacer"></div>
+        <a class="shellbar-link" href="https://learn.microsoft.com/aspnet/core/" target="_blank">About</a>
+    </header>
+
+    <div class="shell-body">
+        <aside class="sidebar @(menuOpen ? "open" : null)">
+            <NavMenu OnNavigate="CloseMenu" />
+        </aside>
+        <div class="sidebar-backdrop @(menuOpen ? "open" : null)" @onclick="CloseMenu"></div>
+
+        <main>
+            <article class="content">
+                @Body
+            </article>
+        </main>
     </div>
-
-    <main>
-        <div class="top-row px-4">
-            <a href="https://learn.microsoft.com/aspnet/core/" target="_blank">About</a>
-        </div>
-
-        <article class="content px-4">
-            @Body
-        </article>
-    </main>
 </div>
+
+@code {
+    private bool menuOpen;
+
+    private void ToggleMenu() => menuOpen = !menuOpen;
+
+    private void CloseMenu() => menuOpen = false;
+}

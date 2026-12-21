@@ -1,77 +1,162 @@
+/* ===== Palette stile SAP Fiori (blu / bianco) ===== */
 .page {
-    position: relative;
+    --sap-brand: #0a6ed1;
+    --sap-brand-dark: #085caf;
+    --sap-brand-light: #ebf5fe;
+    --sap-text: #32363a;
+    --sap-text-muted: #6a6d70;
+    --sap-border: #d9d9d9;
+    --sap-bg: #f7f7f7;
+    --shell-height: 3rem;
+    --sidebar-width: 15rem;
+
     display: flex;
     flex-direction: column;
+    min-height: 100vh;
+    background-color: var(--sap-bg);
+    color: var(--sap-text);
+}
+
+/* ===== Shell bar (barra superiore) ===== */
+.shellbar {
+    position: sticky;
+    top: 0;
+    z-index: 1030;
+    display: flex;
+    align-items: center;
+    height: var(--shell-height);
+    padding: 0 1rem;
+    background-color: var(--sap-brand);
+    box-shadow: 0 2px 4px rgba(0, 0, 0, 0.2);
+    color: #fff;
+}
+
+.shellbar-brand {
+    color: #fff;
+    font-size: 1.1rem;
+    font-weight: 600;
+    letter-spacing: 0.01em;
+    text-decoration: none;
+}
+
+.shellbar-spacer {
+    flex: 1;
+}
+
+.shellbar-link {
+    color: #fff;
+    font-size: 0.875rem;
+    text-decoration: none;
+    padding: 0.4rem 0.75rem;
+    border-radius: 0.5rem;
+}
+
+.shellbar-link:hover {
+    background-color: var(--sap-brand-dark);
+    color: #fff;
+}
+
+.shellbar-toggle {
+    display: none;
+    align-items: center;
+    justify-content: center;
+    width: 2.25rem;
+    height: 2.25rem;
+    margin-right: 0.5rem;
+    border: 0;
+    border-radius: 0.5rem;
+    background: transparent;
+    color: #fff;
+    cursor: pointer;
+}
+
+.shellbar-toggle:hover {
+    background-color: var(--sap-brand-dark);
+}
+
+.shellbar-toggle:focus-visible,
+.shellbar-link:focus-visible,
+.shellbar-brand:focus-visible {
+    outline: 2px solid #fff;
+    outline-offset: 2px;
+}
+
+.shellbar-toggle-icon {
+    width: 1.25rem;
+    height: 1.25rem;
+    background-color: currentColor;
+    -webkit-mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Cpath fill-rule='evenodd' d='M2.5 12a.5.5 0 0 1 .5-.5h10a.5.5 0 0 1 0 1H3a.5.5 0 0 1-.5-.5zm0-4a.5.5 0 0 1 .5-.5h10a.5.5 0 0 1 0 1H3a.5.5 0 0 1-.5-.5zm0-4a.5.5 0 0 1 .5-.5h10a.5.5 0 0 1 0 1H3a.5.5 0 0 1-.5-.5z'/%3E%3C/svg%3E") center / contain no-repeat;
+    mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Cpath fill-rule='evenodd' d='M2.5 12a.5.5 0 0 1 .5-.5h10a.5.5 0 0 1 0 1H3a.5.5 0 0 1-.5-.5zm0-4a.5.5 0 0 1 .5-.5h10a.5.5 0 0 1 0 1H3a.5.5 0 0 1-.5-.5zm0-4a.5.5 0 0 1 .5-.5h10a.5.5 0 0 1 0 1H3a.5.5 0 0 1-.5-.5z'/%3E%3C/svg%3E") center / contain no-repeat;
+}
+
+/* ===== Corpo: sidebar + contenuto ===== */
+.shell-body {
+    display: flex;
+    flex: 1;
+    min-width: 0;
+}
+
+.sidebar {
+    width: var(--sidebar-width);
+    flex-shrink: 0;
+    position: sticky;
+    top: var(--shell-height);
+    height: calc(100vh - var(--shell-height));
+    overflow-y: auto;
+    background-color: #fff;
+    border-right: 1px solid var(--sap-border);
 }
 
 main {
     flex: 1;
+    min-width: 0;
 }
 
-.sidebar {
-    background-image: linear-gradient(180deg, rgb(5, 39, 103) 0%, #3a0647 70%);
+.content {
+    padding: 1.5rem 2rem;
 }
 
-.top-row {
-    background-color: #f7f7f7;
-    border-bottom: 1px solid #d6d5d5;
-    justify-content: flex-end;
-    height: 3.5rem;
-    display: flex;
-    align-items: center;
+.sidebar-backdrop {
+    display: none;
 }
 
-    .top-row ::deep a, .top-row ::deep .btn-link {
-        white-space: nowrap;
-        margin-left: 1.5rem;
-        text-decoration: none;
-    }
-
-    .top-row ::deep a:hover, .top-row ::deep .btn-link:hover {
-        text-decoration: underline;
-    }
-
-    .top-row ::deep a:first-child {
-        overflow: hidden;
-        text-overflow: ellipsis;
-    }
-
+/* ===== Mobile: sidebar a scomparsa ===== */
 @media (max-width: 640.98px) {
-    .top-row {
-        justify-content: space-between;
-    }
-
-    .top-row ::deep a, .top-row ::deep .btn-link {
-        margin-left: 0;
-    }
-}
-
-@media (min-width: 641px) {
-    .page {
-        flex-direction: row;
+    .shellbar-toggle {
+        display: inline-flex;
     }
 
     .sidebar {
-        width: 250px;
-        height: 100vh;
-        position: sticky;
-        top: 0;
+        position: fixed;
+        top: var(--shell-height);
+        left: 0;
+        bottom: 0;
+        height: auto;
+        z-index: 1020;
+        transform: translateX(-100%);
+        transition: transform 0.2s ease;
+        box-shadow: 4px 0 12px rgba(0, 0, 0, 0.15);
     }
 
-    .top-row {
-        position: sticky;
-        top: 0;
-        z-index: 1;
+    .sidebar.open {
+        transform: translateX(0);
     }
 
-    .top-row.auth ::deep a:first-child {
-        flex: 1;
-        text-align: right;
-        width: 0;
+    .sidebar-backdrop.open {
+        display: block;
+        position: fixed;
+        inset: var(--shell-height) 0 0 0;
+        z-index: 1010;
+        background-color: rgba(0, 0, 0, 0.35);
     }
 
-    .top-row, article {
-        padding-left: 2rem !important;
-        padding-right: 1.5rem !important;
+    .content {
+        padding: 1rem;
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .sidebar {
+        transition: none;
     }
 }

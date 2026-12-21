@@ -1,39 +1,19 @@
-﻿<div class="top-row ps-3 navbar navbar-dark">
-    <div class="container-fluid">
-        <a class="navbar-brand" href="">Domocasa</a>
-        <button title="Navigation menu" class="navbar-toggler" @onclick="ToggleNavMenu">
-            <span class="navbar-toggler-icon"></span>
-        </button>
-    </div>
-</div>
-
-<div class="@NavMenuCssClass nav-scrollable" @onclick="ToggleNavMenu">
-    <nav class="nav flex-column">
-        <div class="nav-item px-3">
-            <NavLink class="nav-link" href="" Match="NavLinkMatch.All">
-                <span class="bi bi-house-door-fill-nav-menu" aria-hidden="true"></span> Home
-            </NavLink>
-        </div>
-        <div class="nav-item px-3">
-            <NavLink class="nav-link" href="counter">
-                <span class="bi bi-plus-square-fill-nav-menu" aria-hidden="true"></span> Counter
-            </NavLink>
-        </div>
-        <div class="nav-item px-3">
-            <NavLink class="nav-link" href="weather">
-                <span class="bi bi-list-nested-nav-menu" aria-hidden="true"></span> Weather
-            </NavLink>
-        </div>
-    </nav>
-</div>
+<nav class="side-nav" aria-label="Navigazione principale">
+    <NavLink class="side-nav-item" href="" Match="NavLinkMatch.All" @onclick="OnNavigate">
+        <span class="nav-icon nav-icon-home" aria-hidden="true"></span>
+        <span>Home</span>
+    </NavLink>
+    <NavLink class="side-nav-item" href="counter" @onclick="OnNavigate">
+        <span class="nav-icon nav-icon-counter" aria-hidden="true"></span>
+        <span>Counter</span>
+    </NavLink>
+    <NavLink class="side-nav-item" href="weather" @onclick="OnNavigate">
+        <span class="nav-icon nav-icon-weather" aria-hidden="true"></span>
+        <span>Weather</span>
+    </NavLink>
+</nav>
 
 @code {
-    private bool collapseNavMenu = true;
-
-    private string? NavMenuCssClass => collapseNavMenu ? "collapse" : null;
-
-    private void ToggleNavMenu()
-    {
-        collapseNavMenu = !collapseNavMenu;
-    }
+    [Parameter]
+    public EventCallback OnNavigate { get; set; }
 }
