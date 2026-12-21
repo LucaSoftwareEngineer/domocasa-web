@@ -1,0 +1,33 @@
+﻿.status {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.4rem;
+    margin-left: auto;
+    align-self: flex-start;
+    font-size: 0.75rem;
+    font-weight: 600;
+}
+
+.status-dot {
+    width: 0.75rem;
+    height: 0.75rem;
+    border-radius: 50%;
+}
+
+.status-on {
+    color: #107e3e;
+}
+
+    .status-on .status-dot {
+        background-color: #107e3e;
+        box-shadow: 0 0 0 3px rgba(16, 126, 62, 0.2);
+    }
+
+.status-off {
+    color: #bb0000;
+}
+
+    .status-off .status-dot {
+        background-color: #bb0000;
+        box-shadow: 0 0 0 3px rgba(187, 0, 0, 0.2);
+    }
