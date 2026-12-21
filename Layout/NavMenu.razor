@@ -3,13 +3,21 @@
         <span class="nav-icon nav-icon-home" aria-hidden="true"></span>
         <span>Home</span>
     </NavLink>
-    <NavLink class="side-nav-item" href="counter" @onclick="OnNavigate">
-        <span class="nav-icon nav-icon-counter" aria-hidden="true"></span>
-        <span>Counter</span>
+    <NavLink class="side-nav-item" href="cucina" Match="NavLinkMatch.All" @onclick="OnNavigate">
+        <span class="nav-icon nav-icon-cucina" aria-hidden="true"></span>
+        <span>Cucina</span>
     </NavLink>
-    <NavLink class="side-nav-item" href="weather" @onclick="OnNavigate">
-        <span class="nav-icon nav-icon-weather" aria-hidden="true"></span>
-        <span>Weather</span>
+    <NavLink class="side-nav-item" href="soggiorno" Match="NavLinkMatch.All" @onclick="OnNavigate">
+        <span class="nav-icon nav-icon-soggiorno" aria-hidden="true"></span>
+        <span>Soggiorno</span>
+    </NavLink>
+    <NavLink class="side-nav-item" href="camera-da-letto" Match="NavLinkMatch.All" @onclick="OnNavigate">
+        <span class="nav-icon nav-icon-camera" aria-hidden="true"></span>
+        <span>Camera da letto</span>
+    </NavLink>
+    <NavLink class="side-nav-item" href="bagno" Match="NavLinkMatch.All" @onclick="OnNavigate">
+        <span class="nav-icon nav-icon-bagno" aria-hidden="true"></span>
+        <span>Bagno</span>
     </NavLink>
 </nav>
 
