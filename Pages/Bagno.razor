@@ -1,7 +1,31 @@
 ﻿@page "/bagno"
 
-<h3>Bagno</h3>
+<h1>Bagno</h1>
+
+<div class="device-grid">
+
+    <section class="device-card">
+        <header class="device-header">
+            <span class="device-icon" aria-hidden="true"></span>
+            <div>
+                <h2 class="device-title">Lampada</h2>
+                <p class="device-subtitle">Illuminazione principale</p>
+            </div>
+            <span class="status @(lampadaAccesa ? "status-on" : "status-off")" role="status">
+                <span class="status-dot" aria-hidden="true"></span>@(lampadaAccesa ? "Accesa" : "Spenta")
+            </span>
+        </header>
+        <div class="device-actions">
+            <button type="button" class="btn-action btn-on" @onclick="AccendiLampada">Accendi</button>
+            <button type="button" class="btn-action btn-off" @onclick="SpegniLampada">Spegni</button>
+        </div>
+    </section>
+
+</div>
 
 @code {
+    private bool lampadaAccesa = false;
 
+    private void AccendiLampada() => lampadaAccesa = true;
+    private void SpegniLampada() => lampadaAccesa = false;
 }
