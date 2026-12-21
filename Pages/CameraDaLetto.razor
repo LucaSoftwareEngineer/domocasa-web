@@ -1,7 +1,71 @@
 ﻿@page "/camera-da-letto"
 
-<h3>CameraDaLetto</h3>
+<h1>Camera da letto</h1>
+
+<div class="device-grid">
+
+    <section class="device-card">
+        <header class="device-header">
+            <span class="device-icon" aria-hidden="true"></span>
+            <div>
+                <h2 class="device-title">Bajour destra</h2>
+                <p class="device-subtitle">Illuminazione comodino destro</p>
+            </div>
+            <span class="status @(bajourDestraAccesa ? "status-on" : "status-off")" role="status">
+                <span class="status-dot" aria-hidden="true"></span>@(bajourDestraAccesa ? "Accesa" : "Spenta")
+            </span>
+        </header>
+        <div class="device-actions">
+            <button type="button" class="btn-action btn-on" @onclick="AccendiBajourDestra">Accendi</button>
+            <button type="button" class="btn-action btn-off" @onclick="SpegniBajourDestra">Spegni</button>
+        </div>
+    </section>
+
+    <section class="device-card">
+        <header class="device-header">
+            <span class="device-icon" aria-hidden="true"></span>
+            <div>
+                <h2 class="device-title">Bajour sinistra</h2>
+                <p class="device-subtitle">Illuminazione comodino sinistro</p>
+            </div>
+            <span class="status @(bajourSinistraAccesa ? "status-on" : "status-off")" role="status">
+                <span class="status-dot" aria-hidden="true"></span>@(bajourSinistraAccesa ? "Accesa" : "Spenta")
+            </span>
+        </header>
+        <div class="device-actions">
+            <button type="button" class="btn-action btn-on" @onclick="AccendiBajourSinistra">Accendi</button>
+            <button type="button" class="btn-action btn-off" @onclick="SpegniBajourSinistra">Spegni</button>
+        </div>
+    </section>
+
+    <section class="device-card">
+        <header class="device-header">
+            <span class="device-icon" aria-hidden="true"></span>
+            <div>
+                <h2 class="device-title">Lampadario</h2>
+                <p class="device-subtitle">Illuminazione principale</p>
+            </div>
+            <span class="status @(lampadarioAcceso ? "status-on" : "status-off")" role="status">
+                <span class="status-dot" aria-hidden="true"></span>@(lampadarioAcceso ? "Acceso" : "Spento")
+            </span>
+        </header>
+        <div class="device-actions">
+            <button type="button" class="btn-action btn-on" @onclick="AccendiLampadario">Accendi</button>
+            <button type="button" class="btn-action btn-off" @onclick="SpegniLampadario">Spegni</button>
+        </div>
+    </section>
+
+</div>
 
 @code {
+    private bool bajourDestraAccesa = false;
+    private bool bajourSinistraAccesa = false;
+    private bool lampadarioAcceso = false;
 
+    private void AccendiBajourDestra() => bajourDestraAccesa = true;
+    private void SpegniBajourDestra() => bajourDestraAccesa = false;
+    private void AccendiBajourSinistra() => bajourSinistraAccesa = true;
+    private void SpegniBajourSinistra() => bajourSinistraAccesa = false;
+    private void AccendiLampadario() => lampadarioAcceso = true;
+    private void SpegniLampadario() => lampadarioAcceso = false;
 }
