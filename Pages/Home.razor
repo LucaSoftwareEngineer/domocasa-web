@@ -1,7 +1,25 @@
-﻿@page "/"
+@page "/"
 
 <PageTitle>Home</PageTitle>
 
-<h1>Hello, world!</h1>
+<h1>Home</h1>
+<p class="home-intro">Scegli una stanza da controllare.</p>
 
-Welcome to your new app.
+<div class="room-grid">
+    <a class="room-card room-cucina" href="cucina">
+        <span class="room-icon room-icon-cucina" aria-hidden="true"></span>
+        <span class="room-name">Cucina</span>
+    </a>
+    <a class="room-card room-soggiorno" href="soggiorno">
+        <span class="room-icon room-icon-soggiorno" aria-hidden="true"></span>
+        <span class="room-name">Soggiorno</span>
+    </a>
+    <a class="room-card room-camera" href="camera-da-letto">
+        <span class="room-icon room-icon-camera" aria-hidden="true"></span>
+        <span class="room-name">Camera da letto</span>
+    </a>
+    <a class="room-card room-bagno" href="bagno">
+        <span class="room-icon room-icon-bagno" aria-hidden="true"></span>
+        <span class="room-name">Bagno</span>
+    </a>
+</div>
